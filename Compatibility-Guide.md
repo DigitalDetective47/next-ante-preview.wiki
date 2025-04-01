@@ -1,0 +1,7 @@
+Most mods will not need to do anything to be compatible with this mod. There are certain things that require consideration for compatibility, however.
+
+`predict_next_ante()` is used to predict the upcoming blinds and tags. If your mod alters the traditional 3 blind structure, you should hook this function to ensure that it displays correctly. Note that any changes to the random state will be reverted after the UI is created. This table returns a dictionary of predictions keyed with `Small`, `Big`, and `Boss`. Each entry contains its own dictionary, with `blind` being the key for the blind to display, and `tag` optionally displaying the skip tag for that blind. Tags will not appear for blinds without a defined tag (used in vanilla for boss blinds, which cannot be skipped). If any of `Small`, `Big`, or `Boss` is missing, that blind will not appear in the preview.
+
+Blinds and tags can also optionally display a custom UI element to quickly show additional information about themselves. This can be defined for modded blinds/tags by defining a `preview_ui` function on the center. For blinds, this should be a `function(self)`; for tags it should be a `function(self, tag)`.
+
+Poker hands now have a sprite associated with them which is displayed by The Ox and Orbital Tag. This is defined the same way as any other SMODS object's sprite. The recommended size is 53&times;13.
